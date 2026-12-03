@@ -32,7 +32,7 @@ main{padding-bottom:90px}
 html{overflow-x:hidden;max-width:100%}body{max-width:100%;overflow-wrap:anywhere}.row{flex-wrap:wrap}.row .nm{flex:1 1 90px;min-width:0}.row .tr{order:5;flex:1 0 100%;margin:8px 0 0}.row .p{min-width:40px;text-align:left}#sl,.hl{overflow-x:hidden}.sn{min-width:0}
 footer{text-align:center;padding:20px;font-size:13px;color:#667}
 </style></head><body>
-<header><button id="hb" type="button">إرشادات</button><img src="logo.png"><h1>FLEET CLUB</h1><div class="sub">MAHROUSA · Take Away</div><div class="sub" style="margin-top:4px">خدمة التوصيل للمنزل</div><a class="call" href="tel:033588706"><small>اضغط للاتصال</small><span dir="ltr">03 3588706</span></a></header>
+<header><span style="position:absolute;left:10px;top:8px;font-size:11px;color:#f2b632;opacity:.9;direction:ltr">v2.6.1</span><button id="hb" type="button">إرشادات</button><img src="logo.png"><h1>FLEET CLUB</h1><div class="sub">MAHROUSA · Take Away</div><div class="sub" style="margin-top:4px">خدمة التوصيل للمنزل</div><a class="call" href="tel:033588706"><small>اضغط للاتصال</small><span dir="ltr">03 3588706</span></a></header>
 <div id="sb"><input id="q" type="search" placeholder="ابحث عن صنف..." autocomplete="off"></div><nav id="nav"></nav><div id="none" style="display:none;text-align:center;padding:30px;color:#667">مفيش صنف بالاسم ده</div><main id="m"></main><div id="tot"><small>الإجمالي (<span id="cnt">0</span> صنف)</small><b><span id="sum">0</span> جنيه</b><button id="calcb" type="button">عرض تفاصيل الأسعار</button></div><button id="up" aria-label="للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="sheet"><div id="sp"><div class="sh"><b>طلبك</b><button id="sx" aria-label="إغلاق">✕</button></div><div id="sl"></div><div class="sf"><div>الإجمالي <b><span id="st">0</span> جنيه</b></div><button id="sclr">مسح الكل</button></div></div></div><div id="help" class="ov"><div class="hp"><div class="sh"><b>إرشادات</b><button id="hx" aria-label="إغلاق">✕</button></div><ul class="hl">
 <li>١. عند طلب خصم عضوية المحروسة برجاء الحضور بالكارنيه لعمل سكان للباركود</li>
 <li>٢. التسويات العادية : لحمة - فراخ ف نفس اليوم</li>
@@ -40,7 +40,7 @@ footer{text-align:center;padding:20px;font-size:13px;color:#667}
 <li>٤. تسوية الفخدة تحتسب بربع أوزي</li>
 <li>٥. الأصناف اللي بالكيلو أقل كمية للطلب ٠.٥ كيلو</li>
 <li>٦. يمكن طلب صينية أو نص صينية نجرسكو أو مكرونة فرن. وتحسب الصينية بعدد ٥ طبق والنص صينية بعدد ٢.٥</li>
-</ul></div></div><footer>الأسعار بالجنيه المصري</footer>
+</ul></div></div><footer>الأسعار بالجنيه المصري · نسخة 2.6.1</footer>
 <script>
 const M=[["المشويات", "🔥", [["فرخة مشوية على الفحم", 420], ["كيلو كفتة مشوية", 800], ["كيلو شيش طاووك", 690], ["كيلو صدور فراخ", 750], ["كيلو فراخ بانيه", 675], ["ديك رومي كبير بالأرز ١٢ ك", 6350], ["أنتركوت مشوي ١/٣ ك", 445], ["أنتركوت مشوي ١/٢ ك", 750], ["أنتركوت مشوي ١ كيلو", 1490], ["كباب مشوي ١/٣ ك", 490], ["كباب مشوي ١/٢ ك", 800], ["كباب مشوي ١ كيلو", 1600]]], ["الطواجن", "🍲", [["برام مسقعة باللحمة كبير", 540], ["برام أرز معمر باللحم", 200], ["برام خضار باللحم", 175], ["برام لسان عصفور باللحم", 155], ["برام بط بالفريك (٣ أفراد)", 555]]], ["المقبلات", "🥗", [["كيلو محاشي مشكلة", 275], ["كيلو ورق عنب", 310], ["صينية رقاق باللحمة", 650], ["سرفيس مشكل (سمبوسك / كبيبة)", 500], ["طبق بوم فريت", 75]]], ["السندوتشات", "🥪", [["كبدة", 95], ["كفتة", 115], ["تشيز برجر", 120], ["شاورما فراخ", 115], ["شاورما لحم", 145], ["شيش طاووك", 120], ["فراخ بانيه", 125], ["دبل تشيز برجر", 220]]], ["الحواوشي", "🥙", [["حواوشي لحم", 150], ["حواوشي سجق", 195], ["حواوشي بسطرمة بالجبنة الموتزاريلا", 250]]], ["الأرز والمكرونة", "🍚", [["أرز أبيض", 35], ["أرز بالخلطة", 80], ["أرز بسمتي", 75], ["أرز بالكبد والقوانص", 100], ["إسباجيتي بولونيز", 140], ["نجرسكو", 145], ["مكرونة فرن", 145], ["برام أرز معمر باللحمة", 200]]], ["السلطات", "🥬", [["سلطة خضراء", 35], ["سلطة كول سلو", 45], ["سلطة بنجر", 35], ["سلطة بطاطس", 40], ["سلطة بابا غنوج", 40], ["سلطة زبادي", 40], ["سلطة طحينة", 40]]], ["التسويات", "🍗", [["تسوية فراخ", 100], ["تسوية لحمة", 120], ["تسوية بطة بالأرز ٢ كيلو", 300], ["تسوية دندي بدون أرز من ٤ : ٨ كيلو", 750], ["تسوية دندي بالأرز من ٤ : ٨ كيلو", 1050], ["تسوية أوزي بدون أرز", 1500], ["تسوية أوزي بالأرز", 2250], ["تسوية ديك رومي بدون أرز ١٢ كيلو", 1050], ["تسوية كيلو زيادة للدندي", 150], ["تسوية ديك رومي بالأرز", 1500], ["تسوية صدور رومي بدون أرز", 250]]]],P=[["مرجريتا", 120, 170], ["مشكل جبن", 175, 290], ["سجق", 170, 270], ["بسطرمة", 190, 300], ["مشكل لحوم", 190, 300], ["مشروم", 125, 180], ["سوسيس", 125, 200], ["سلامي", 150, 200], ["روزبيف", 200, 300], ["سوبر سوبريم", 190, 300], ["فراخ", 150, 245], ["فراخ باربيكيو", 165, 260], ["جمبري", 350, 500], ["سي فود", 300, 450], ["تونه", 230, 300]];
 const m=document.getElementById('m'),nav=document.getElementById('nav');
@@ -98,10 +98,11 @@ window.fcBack=function(){const h=document.getElementById('help');if(h.classList.
 (function(){var els=['help','sheet'].map(function(i){return document.getElementById(i)}),stack=[],skip=0;
 function isOpen(e){return e.classList.contains('open')}
 els.forEach(function(e){new MutationObserver(function(){var i=stack.indexOf(e),o=isOpen(e);
-if(o&&i<0){stack.push(e);history.pushState({fc:stack.length},'')}
+if(o&&i<0){stack.push(e);history.pushState({fc:stack.length},'','#'+e.id)}
 else if(!o&&i>=0){stack.splice(i,1);if(skip>0){skip--}else{skip=0;ignore=1;history.back()}}}).observe(e,{attributes:true,attributeFilter:['class']})});
 var ignore=0;
 window.addEventListener('popstate',function(){if(ignore){ignore=0;return}
 var t=stack[stack.length-1];if(t){skip++;t.classList.remove('open')}});})();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',function(){if(!sessionStorage.fcr){sessionStorage.fcr=1;location.reload()}})}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script></body></html>
