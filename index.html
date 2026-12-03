@@ -95,5 +95,13 @@ sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
 document.getElementById('sclr').onclick=()=>{document.querySelectorAll('.row').forEach(r=>r.dataset.q=0);calc();render()};
 calc();
 window.fcBack=function(){const h=document.getElementById('help');if(h.classList.contains('open')){h.classList.remove('open');return true}if(sh.classList.contains('open')){closeSheet();return true}return false};
+(function(){var els=['help','sheet'].map(function(i){return document.getElementById(i)}),stack=[],skip=0;
+function isOpen(e){return e.classList.contains('open')}
+els.forEach(function(e){new MutationObserver(function(){var i=stack.indexOf(e),o=isOpen(e);
+if(o&&i<0){stack.push(e);history.pushState({fc:stack.length},'')}
+else if(!o&&i>=0){stack.splice(i,1);if(skip>0){skip--}else{skip=0;ignore=1;history.back()}}}).observe(e,{attributes:true,attributeFilter:['class']})});
+var ignore=0;
+window.addEventListener('popstate',function(){if(ignore){ignore=0;return}
+var t=stack[stack.length-1];if(t){skip++;t.classList.remove('open')}});})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
