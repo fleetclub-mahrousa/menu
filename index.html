@@ -89,9 +89,10 @@ nav.scrollBy({left:(br.left+br.width/2)-(nr.left+nr.width/2),behavior:'smooth'})
 window.addEventListener('scroll',spy,{passive:true});spy();
 
 function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function qfmt(q,tray){if(!tray)return fmt(q);const n=Math.round(q*2)/2,i=Math.floor(n),h=(n-i)===0.5;return ((i===0&&h)?'':fmt(i))+(h?'½':'')}
 function nmOf(r){return r.querySelector('.nm').innerHTML}
 function amt(r){return (+r.dataset.p)*(+r.dataset.q||0)*(+r.dataset.pl||1)}
-function calc(){let t=0,c=0;document.querySelectorAll('.row').forEach(r=>{const q=+r.dataset.q||0,pl=+r.dataset.pl||1;r.classList.toggle('sel',q>0);r.querySelector('.qv').textContent=fmt(q);const pv=r.querySelector('.pv');if(pv)pv.textContent=fmt(q*pl);if(q>0){t+=amt(r);c++}});document.getElementById('sum').textContent=fmt(t);document.getElementById('cnt').textContent=c}
+function calc(){let t=0,c=0;document.querySelectorAll('.row').forEach(r=>{const q=+r.dataset.q||0,pl=+r.dataset.pl||1;r.classList.toggle('sel',q>0);r.querySelector('.qv').textContent=qfmt(q,pl>1);const pv=r.querySelector('.pv');if(pv)pv.textContent=fmt(q*pl);if(q>0){t+=amt(r);c++}});document.getElementById('sum').textContent=fmt(t);document.getElementById('cnt').textContent=c}
 function bump(r,d){const st=+r.dataset.st,mn=+r.dataset.min||0;let q=Math.round(((+r.dataset.q||0)+st*d)*100)/100;if(q<0)q=0;if(mn&&q>0&&q<mn)q=d>0?mn:0;r.dataset.q=q}
 m.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;
 const tb=e.target.closest('button.tb');if(tb){const v=+tb.dataset.q;r.dataset.q=(+r.dataset.q===v)?0:v;calc();return}
@@ -108,7 +109,7 @@ const BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function render(){const rs=[...document.querySelectorAll('.row.sel')];let t=0;
 sl.innerHTML=rs.length?rs.map(r=>{const u=+r.dataset.p,q=+r.dataset.q,pl=+r.dataset.pl||1,lt=u*q*pl;t+=lt;
 const qs=pl>1?fmt(q*pl)+' طبق':fmt(q);
-return '<div class="si" data-i="'+r.dataset.i+'"><div class="sn">'+nmOf(r)+'<small class="up"> '+fmt(u)+' × '+qs+'</small></div><span class="qc"><button type="button" class="mn" aria-label="إنقاص">−</button><b class="qv">'+fmt(q)+'</b><button type="button" class="pl" aria-label="زيادة">+</button></span><div class="lt">'+fmt(lt)+'</div><button type="button" class="rm" aria-label="حذف الصنف">'+BIN+'</button></div>'}).join(''):'<div class="emp">لسه مخترتش حاجة</div>';
+return '<div class="si" data-i="'+r.dataset.i+'"><div class="sn">'+nmOf(r)+'<small class="up"> '+fmt(u)+' × '+qs+'</small></div><span class="qc"><button type="button" class="mn" aria-label="إنقاص">−</button><b class="qv">'+qfmt(q,pl>1)+'</b><button type="button" class="pl" aria-label="زيادة">+</button></span><div class="lt">'+fmt(lt)+'</div><button type="button" class="rm" aria-label="حذف الصنف">'+BIN+'</button></div>'}).join(''):'<div class="emp">لسه مخترتش حاجة</div>';
 document.getElementById('st').textContent=fmt(t)}
 function openSheet(){render();sh.classList.add('open')}
 function closeSheet(){sh.classList.remove('open')}
