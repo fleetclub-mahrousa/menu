@@ -31,7 +31,6 @@ main{padding-bottom:90px}
 .tr{display:flex;gap:6px;margin:0 8px}.tb{border:0;border-radius:8px;background:#eef0f6;color:#23275c;font:inherit;font-size:12px;font-weight:bold;padding:6px 8px;white-space:nowrap}.tb.on{background:#23275c;color:#fff}
 html{overflow-x:hidden;max-width:100%}body{max-width:100%;overflow-wrap:anywhere}.row{flex-wrap:wrap}.row .nm{flex:1 1 90px;min-width:0}.row .tr{order:5;flex:1 0 100%;margin:8px 0 0}.row .p{min-width:40px;text-align:left}#sl,.hl{overflow-x:hidden}.sn{min-width:0}
 footer{text-align:center;padding:20px;font-size:13px;color:#667}
-.pls{font-size:11px;color:#777;background:#eef0f6;border-radius:9px;padding:4px 7px;white-space:nowrap;flex:none}.pls b{color:#23275c;font-size:12px}
 .si{gap:6px}.si .sn{flex:1;min-width:0}.si .qc{gap:4px;margin:0}.si .qc button{width:30px;height:30px;font-size:17px}.si .qc .qv{min-width:22px;font-size:14px}
 .si .rm{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#fdecea;color:#c0392b;display:flex;align-items:center;justify-content:center;padding:0}.si .rm svg{width:17px;height:17px}
 </style></head><body>
@@ -64,8 +63,7 @@ M.forEach((s,i)=>{out+=sec('s'+i,s[0],s[1],s[2].map(x=>{const n=x[0],t=TRY(n);
 const mn=(n.indexOf('كيلو ')===0||n==='تسوية لحمة'||t)?' data-min="0.5"':'';
 const pl=t?' data-pl="5"':'';
 const pr=t?fmt(x[1]*2.5):x[1];
-const plates=t?'<span class="pls"><b class="pv">0</b> طبق</span>':'';
-return '<div class="row'+(t?' tray':'')+'" data-i="'+(ri++)+'" data-st="'+STP(x,i)+'" data-q="0"'+mn+' data-p="'+x[1]+'"'+pl+'><span class="nm">'+n+'</span>'+stepper+plates+'<span class="p">'+pr+'</span></div>'}).join(''));tabs+='<button data-t="s'+i+'">'+s[0]+'</button>'});
+return '<div class="row'+(t?' tray':'')+'" data-i="'+(ri++)+'" data-st="'+STP(x,i)+'" data-q="0"'+mn+' data-p="'+x[1]+'"'+pl+'><span class="nm">'+n+'</span>'+stepper+'<span class="p">'+pr+'</span></div>'}).join(''));tabs+='<button data-t="s'+i+'">'+s[0]+'</button>'});
 const k=M.length;
 out+=sec('s'+k,'البيتزا','🍕',P.map(x=>'<div class="row" data-i="'+(ri++)+'" data-st="1" data-q="0" data-p="'+x[1]+'" data-sz="وسط"><span class="nm">'+x[0]+' <small>(وسط)</small></span>'+stepper+'<span class="p">'+x[1]+'</span></div><div class="row" data-i="'+(ri++)+'" data-st="1" data-q="0" data-p="'+x[2]+'" data-sz="كبير"><span class="nm">'+x[0]+' <small>(كبير)</small></span>'+stepper+'<span class="p">'+x[2]+'</span></div>').join(''));
 tabs+='<button data-t="s'+k+'">البيتزا</button>';
@@ -92,7 +90,7 @@ function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
 function qfmt(q,tray){if(!tray)return fmt(q);const n=Math.round(q*2)/2,i=Math.floor(n),h=(n-i)===0.5;return ((i===0&&h)?'':fmt(i))+(h?'½':'')}
 function nmOf(r){return r.querySelector('.nm').innerHTML}
 function amt(r){return (+r.dataset.p)*(+r.dataset.q||0)*(+r.dataset.pl||1)}
-function calc(){let t=0,c=0;document.querySelectorAll('.row').forEach(r=>{const q=+r.dataset.q||0,pl=+r.dataset.pl||1;r.classList.toggle('sel',q>0);r.querySelector('.qv').textContent=qfmt(q,pl>1);const pv=r.querySelector('.pv');if(pv)pv.textContent=fmt(q*pl);if(q>0){t+=amt(r);c++}});document.getElementById('sum').textContent=fmt(t);document.getElementById('cnt').textContent=c}
+function calc(){let t=0,c=0;document.querySelectorAll('.row').forEach(r=>{const q=+r.dataset.q||0,pl=+r.dataset.pl||1;r.classList.toggle('sel',q>0);r.querySelector('.qv').textContent=qfmt(q,pl>1);if(q>0){t+=amt(r);c++}});document.getElementById('sum').textContent=fmt(t);document.getElementById('cnt').textContent=c}
 function bump(r,d){const st=+r.dataset.st,mn=+r.dataset.min||0;let q=Math.round(((+r.dataset.q||0)+st*d)*100)/100;if(q<0)q=0;if(mn&&q>0&&q<mn)q=d>0?mn:0;r.dataset.q=q}
 m.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;
 const tb=e.target.closest('button.tb');if(tb){const v=+tb.dataset.q;r.dataset.q=(+r.dataset.q===v)?0:v;calc();return}
@@ -108,7 +106,7 @@ if(e.target.closest('.mn')){bump(r,-1);calc();render();return}});
 const BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></svg>';
 function render(){const rs=[...document.querySelectorAll('.row.sel')];let t=0;
 sl.innerHTML=rs.length?rs.map(r=>{const u=+r.dataset.p,q=+r.dataset.q,pl=+r.dataset.pl||1,lt=u*q*pl;t+=lt;
-const qs=pl>1?fmt(q*pl)+' طبق':fmt(q);
+const qs=fmt(q*pl);
 return '<div class="si" data-i="'+r.dataset.i+'"><div class="sn">'+nmOf(r)+'<small class="up"> '+fmt(u)+' × '+qs+'</small></div><span class="qc"><button type="button" class="mn" aria-label="إنقاص">−</button><b class="qv">'+qfmt(q,pl>1)+'</b><button type="button" class="pl" aria-label="زيادة">+</button></span><div class="lt">'+fmt(lt)+'</div><button type="button" class="rm" aria-label="حذف الصنف">'+BIN+'</button></div>'}).join(''):'<div class="emp">لسه مخترتش حاجة</div>';
 document.getElementById('st').textContent=fmt(t)}
 function openSheet(){render();sh.classList.add('open')}
