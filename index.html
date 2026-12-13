@@ -62,7 +62,7 @@ let ri=0;
 M.forEach((s,i)=>{out+=sec('s'+i,s[0],s[1],s[2].map(x=>{const n=x[0],t=TRY(n);
 const mn=(n.indexOf('كيلو ')===0||n==='تسوية لحمة'||t)?' data-min="0.5"':'';
 const pl=t?' data-pl="5"':'';
-const pr=t?fmt(x[1]*2.5):x[1];
+const pr=t?fmt(x[1]*5):x[1];
 return '<div class="row'+(t?' tray':'')+'" data-i="'+(ri++)+'" data-st="'+STP(x,i)+'" data-q="0"'+mn+' data-p="'+x[1]+'"'+pl+'><span class="nm">'+n+'</span>'+stepper+'<span class="p">'+pr+'</span></div>'}).join(''));tabs+='<button data-t="s'+i+'">'+s[0]+'</button>'});
 const k=M.length;
 out+=sec('s'+k,'البيتزا','🍕',P.map(x=>'<div class="row" data-i="'+(ri++)+'" data-st="1" data-q="0" data-p="'+x[1]+'" data-sz="وسط"><span class="nm">'+x[0]+' <small>(وسط)</small></span>'+stepper+'<span class="p">'+x[1]+'</span></div><div class="row" data-i="'+(ri++)+'" data-st="1" data-q="0" data-p="'+x[2]+'" data-sz="كبير"><span class="nm">'+x[0]+' <small>(كبير)</small></span>'+stepper+'<span class="p">'+x[2]+'</span></div>').join(''));
@@ -106,8 +106,8 @@ if(e.target.closest('.mn')){bump(r,-1);calc();render();return}});
 const BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></svg>';
 function render(){const rs=[...document.querySelectorAll('.row.sel')];let t=0;
 sl.innerHTML=rs.length?rs.map(r=>{const u=+r.dataset.p,q=+r.dataset.q,pl=+r.dataset.pl||1,lt=u*q*pl;t+=lt;
-const qs=fmt(q*pl);
-return '<div class="si" data-i="'+r.dataset.i+'"><div class="sn">'+nmOf(r)+'<small class="up"> '+fmt(u)+' × '+qs+'</small></div><span class="qc"><button type="button" class="mn" aria-label="إنقاص">−</button><b class="qv">'+qfmt(q,pl>1)+'</b><button type="button" class="pl" aria-label="زيادة">+</button></span><div class="lt">'+fmt(lt)+'</div><button type="button" class="rm" aria-label="حذف الصنف">'+BIN+'</button></div>'}).join(''):'<div class="emp">لسه مخترتش حاجة</div>';
+const qs=qfmt(q,pl>1),uu=u*pl;
+return '<div class="si" data-i="'+r.dataset.i+'"><div class="sn">'+nmOf(r)+'<small class="up"> '+fmt(uu)+' × '+qs+'</small></div><span class="qc"><button type="button" class="mn" aria-label="إنقاص">−</button><b class="qv">'+qfmt(q,pl>1)+'</b><button type="button" class="pl" aria-label="زيادة">+</button></span><div class="lt">'+fmt(lt)+'</div><button type="button" class="rm" aria-label="حذف الصنف">'+BIN+'</button></div>'}).join(''):'<div class="emp">لسه مخترتش حاجة</div>';
 document.getElementById('st').textContent=fmt(t)}
 function openSheet(){render();sh.classList.add('open')}
 function closeSheet(){sh.classList.remove('open')}
